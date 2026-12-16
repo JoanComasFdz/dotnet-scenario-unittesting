@@ -1,6 +1,18 @@
 # .NET Scenario Unit Testing ![JoanComas.ScenarioUnitTesting](https://buildstats.info/nuget/JoanComas.ScenarioUnitTesting)
 A very easy way to write Unit Tests in [xUnit](https://xunit.net/docs/getting-started/netcore/cmdline), leveraging [NSubstitute](https://github.com/nsubstitute/NSubstitute) and [AutoFixture](https://github.com/AutoFixture/AutoFixture), complemented with [FluentAssertions](https://fluentassertions.com/).
 
+## Which version should I use?
+The major version of the package matches the .NET version it targets:
+
+| Your project targets | Use package version |
+|---|---|
+| .NET 8 | 8.x |
+| .NET 9 | 9.x |
+| .NET 10 | 10.x |
+| .NET 11 | 11.x |
+
+Versions 1.x target .NET 8 with older dependencies.
+
 ## Installation
 Install the [JoanComas.ScenarioUnitTesting Nuget Package](https://www.nuget.org/packages/JoanComas.ScenarioUnitTesting)
 
@@ -86,7 +98,7 @@ public void ExampleTest(ControllerScenario<MyControllerClass> scenario)
 - Create a PR to merge back to main.
 
 ## Releasing
-The .NET and the ASP .Net Core libraries can be released independently.
+The .NET and the ASP .Net Core libraries can be released independently. Keep the major version equal to the targeted .NET version.
 
 In both cases, a tag with the specified version number and suffix has to be createad in git and pushed. This will trigger a workflow and create a PR autoamtically. Approving the PR will publish a new package in nuget.org.
 
