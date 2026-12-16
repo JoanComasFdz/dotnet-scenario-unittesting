@@ -61,3 +61,12 @@ jobs:
           done
         done
         exit $missing
+
+    - name: Pack the NuGet packages from the .nuspec files
+      run: |
+        for p in JoanComas.ScenarioUnitTesting JoanComas.ScenarioUnitTesting.AspNetCore; do
+          dotnet pack $p/$p.csproj --configuration Release --no-build \
+            -p:NuspecFile=${{ github.workspace }}/$p.nuspec \
+            -p:NuspecBasePath=${{ github.workspace }} \
+            --output ./artifacts
+        done
