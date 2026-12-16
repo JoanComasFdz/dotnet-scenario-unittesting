@@ -2,31 +2,31 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>JoanComas.ScenarioUnitTesting.AspNetCore</id>
-    <version>8.0.0</version>
+    <version>9.0.0</version>
     <title>Scenario Unit Testing for Asp Net Core by Joan Comas</title>
     <authors>Joan Comas</authors>
     <projectUrl>https://github.com/JoanComasFdz/dotnet-scenario-unittesting</projectUrl>
     <description>Simplify your controller unit tests with a Scenario&lt;T&gt; class as a single point to access the class under test and its dependencies, leveraging xUnit, AutoFixture and NSubstitute.</description>
     <summary>A Scenario&lt;T&gt; class as a single point to access the class under test and its dependencies, leveraging xUnit, AutoFixture and NSubstitute</summary>
-    <releaseNotes>Version 8.x targets .NET 8. Depends on JoanComas.ScenarioUnitTesting 8.0.0. EF Core InMemory and Sqlite are now direct dependencies at 8.0.34, replacing the EF Core 5.0.0 and vulnerable SQLitePCLRaw 2.0.4 pulled in by EntityFrameworkCore.AutoFixture.</releaseNotes>
+    <releaseNotes>Version 9.x targets .NET 9. Depends on JoanComas.ScenarioUnitTesting 9.0.0 and EF Core 9.0.23.</releaseNotes>
     <readme>README-aspnetcore.md</readme>
     <copyright>Joan Comas 2024-2026</copyright>
     <language>en-US</language>
     <tags>unittesting, scenario, asp net core</tags>
     <dependencies>
-      <group targetFramework="net8.0">
-        <dependency id="JoanComas.ScenarioUnitTesting" version="8.0.0" />
+      <group targetFramework="net9.0">
+        <dependency id="JoanComas.ScenarioUnitTesting" version="9.0.0" />
         <dependency id="EntityFrameworkCore.AutoFixture" version="2.1.0" exclude="Build,Analyzers" />
-        <dependency id="Microsoft.EntityFrameworkCore.InMemory" version="8.0.34" exclude="Build,Analyzers" />
-        <dependency id="Microsoft.EntityFrameworkCore.Sqlite" version="8.0.34" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.EntityFrameworkCore.InMemory" version="9.0.23" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.EntityFrameworkCore.Sqlite" version="9.0.23" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>
 <files>
-  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net8.0\JoanComas.ScenarioUnitTesting.AspNetCore.dll" target="lib\net8.0" />
-  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net8.0\JoanComas.ScenarioUnitTesting.AspNetCore.pdb" target="lib\net8.0" />
-  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net8.0\JoanComas.ScenarioUnitTesting.AspNetCore.deps.json" target="lib\net8.0" />
-  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net8.0\JoanComas.ScenarioUnitTesting.AspNetCore.xml" target="lib\net8.0" />
+  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net9.0\JoanComas.ScenarioUnitTesting.AspNetCore.dll" target="lib\net9.0" />
+  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net9.0\JoanComas.ScenarioUnitTesting.AspNetCore.pdb" target="lib\net9.0" />
+  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net9.0\JoanComas.ScenarioUnitTesting.AspNetCore.deps.json" target="lib\net9.0" />
+  <file src="JoanComas.ScenarioUnitTesting.AspNetCore\bin\Release\net9.0\JoanComas.ScenarioUnitTesting.AspNetCore.xml" target="lib\net9.0" />
   <file src="docs\README-aspnetcore.md" target="." />
 </files>
 </package>
