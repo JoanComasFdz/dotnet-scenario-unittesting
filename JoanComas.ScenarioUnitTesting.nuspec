@@ -2,19 +2,19 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>JoanComas.ScenarioUnitTesting</id>
-    <version>10.0.0</version>
+    <version>11.0.0</version>
     <title>Scenario Unit Testing by Joan Comas</title>
     <authors>Joan Comas</authors>
     <projectUrl>https://github.com/JoanComasFdz/dotnet-scenario-unittesting</projectUrl>
     <description>Simplify your unit tests with a Scenario&lt;T&gt; class as a single point to access the class under test and its dependencies, leveraging xUnit, AutoFixture and NSubstitute.</description>
     <summary>A Scenario&lt;T&gt; class as a single point to access the class under test and its dependencies, leveraging xUnit, AutoFixture and NSubstitute</summary>
-    <releaseNotes>Version 10.x targets .NET 10.</releaseNotes>
+    <releaseNotes>Version 11.x targets .NET 11.</releaseNotes>
     <readme>README-net.md</readme>
     <copyright>Joan Comas 2024-2026</copyright>
     <language>en-US</language>
     <tags>unittesting, scenario</tags>
     <dependencies>
-      <group targetFramework="net10.0">
+      <group targetFramework="net11.0">
         <dependency id="AutoFixture" version="4.18.1" exclude="Build,Analyzers" />
         <dependency id="AutoFixture.AutoNSubstitute" version="4.18.1" exclude="Build,Analyzers" />
         <dependency id="AutoFixture.Xunit2" version="4.18.1" exclude="Build,Analyzers" />
@@ -25,9 +25,9 @@
     </dependencies>
   </metadata>
 <files>
-  <file src="JoanComas.ScenarioUnitTesting\bin\Release\net10.0\JoanComas.ScenarioUnitTesting.dll" target="lib\net10.0" />
-  <file src="JoanComas.ScenarioUnitTesting\bin\Release\net10.0\JoanComas.ScenarioUnitTesting.pdb" target="lib\net10.0" />
-  <file src="JoanComas.ScenarioUnitTesting\bin\Release\net10.0\JoanComas.ScenarioUnitTesting.xml" target="lib\net10.0" />
+  <file src="JoanComas.ScenarioUnitTesting\bin\Release\net11.0\JoanComas.ScenarioUnitTesting.dll" target="lib\net11.0" />
+  <file src="JoanComas.ScenarioUnitTesting\bin\Release\net11.0\JoanComas.ScenarioUnitTesting.pdb" target="lib\net11.0" />
+  <file src="JoanComas.ScenarioUnitTesting\bin\Release\net11.0\JoanComas.ScenarioUnitTesting.xml" target="lib\net11.0" />
   <file src="docs\README-net.md" target="." />
 </files>
 </package>
