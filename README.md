@@ -102,6 +102,15 @@ The .NET and the ASP .Net Core libraries can be released independently. Keep the
 
 In both cases, a tag with the specified version number and suffix has to be createad in git and pushed. This will trigger a workflow and create a PR autoamtically. Approving the PR will publish a new package in nuget.org.
 
+### NuGet publishing setup (one-time)
+The publish workflows use [nuget.org Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing): GitHub Actions exchanges an OIDC token for a NuGet API key that is valid for one hour, so no long-lived API key is stored in the repository.
+
+1. On nuget.org, open your user menu → **Trusted Publishing** and add two policies, both with Repository Owner `JoanComasFdz` and Repository `dotnet-scenario-unittesting`:
+   - Workflow File `nuget-publish-net.yml`
+   - Workflow File `nuget-publish-aspnetcore.yaml`
+2. In the GitHub repository settings, add the Actions secret `NUGET_USER` with your nuget.org **profile name** (not your email address).
+3. The old `NUGET_API_KEY` secret is no longer used and can be deleted (and the key revoked on nuget.org).
+
 ### .NET version
 ```
 > git tag vX.Y.Z-net && git push origin vX.Y.Z-net

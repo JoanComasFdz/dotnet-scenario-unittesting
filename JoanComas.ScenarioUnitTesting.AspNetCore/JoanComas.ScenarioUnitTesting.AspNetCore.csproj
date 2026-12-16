@@ -20,6 +20,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="EntityFrameworkCore.AutoFixture" Version="2.1.0" />
+    <!-- EntityFrameworkCore.AutoFixture depends on EF Core 5.0.0, which brings in SQLitePCLRaw 2.0.4
+         (GHSA-2m69-gcr7-jv3q). Reference the EF Core version matching the target framework instead. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.405">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
