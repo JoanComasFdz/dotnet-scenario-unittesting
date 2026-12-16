@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.x'
+
+    - name: Restore dependencies
+      run: dotnet restore ScenarioUnitTesting.sln
+
+    - name: Build
+      run: dotnet build ScenarioUnitTesting.sln --configuration Release --no-restore
+
+    - name: Test
+      run: dotnet test ScenarioUnitTesting.sln --configuration Release --no-build --logger "trx;LogFilePrefix=test-results"
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: '**/TestResults/*.trx'
+        if-no-files-found: ignore
+
+    - name: Verify files referenced by the .nuspec files exist
+      run: |
+        missing=0
+        for nuspec in *.nuspec; do
+          for src in $(grep -oP '(?<=<file src=")[^"]+' "$nuspec" | tr '\\' '/'); do
+            if [ ! -f "$src" ]; then
+              echo "::error file=$nuspec::Missing file referenced by $nuspec: $src"
+              missing=1
+            fi
+          done
+        done
+        exit $missing
