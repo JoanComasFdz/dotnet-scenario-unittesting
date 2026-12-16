@@ -8,7 +8,7 @@
     <projectUrl>https://github.com/JoanComasFdz/dotnet-scenario-unittesting</projectUrl>
     <description>Simplify your controller unit tests with a Scenario&lt;T&gt; class as a single point to access the class under test and its dependencies, leveraging xUnit, AutoFixture and NSubstitute.</description>
     <summary>A Scenario&lt;T&gt; class as a single point to access the class under test and its dependencies, leveraging xUnit, AutoFixture and NSubstitute</summary>
-    <releaseNotes>Version 8.x targets .NET 8. Depends on JoanComas.ScenarioUnitTesting 8.0.0.</releaseNotes>
+    <releaseNotes>Version 8.x targets .NET 8. Depends on JoanComas.ScenarioUnitTesting 8.0.0. EF Core InMemory and Sqlite are now direct dependencies at 8.0.34, replacing the EF Core 5.0.0 and vulnerable SQLitePCLRaw 2.0.4 pulled in by EntityFrameworkCore.AutoFixture.</releaseNotes>
     <readme>README-aspnetcore.md</readme>
     <copyright>Joan Comas 2024-2026</copyright>
     <language>en-US</language>
@@ -17,6 +17,8 @@
       <group targetFramework="net8.0">
         <dependency id="JoanComas.ScenarioUnitTesting" version="8.0.0" />
         <dependency id="EntityFrameworkCore.AutoFixture" version="2.1.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.EntityFrameworkCore.InMemory" version="8.0.34" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.EntityFrameworkCore.Sqlite" version="8.0.34" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>
