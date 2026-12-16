@@ -108,7 +108,7 @@ The publish workflows use [nuget.org Trusted Publishing](https://learn.microsoft
 1. On nuget.org, open your user menu → **Trusted Publishing** and add two policies, both with Repository Owner `JoanComasFdz` and Repository `dotnet-scenario-unittesting`:
    - Workflow File `nuget-publish-net.yml`
    - Workflow File `nuget-publish-aspnetcore.yaml`
-2. In the GitHub repository settings, add the Actions secret `NUGET_USER` with your nuget.org **profile name** (not your email address).
+2. The workflows pass the nuget.org profile name (`joancomasfdz`) to `NuGet/login`. It is public, so no secret is needed.
 3. The old `NUGET_API_KEY` secret is no longer used and can be deleted (and the key revoked on nuget.org).
 
 ### .NET version
